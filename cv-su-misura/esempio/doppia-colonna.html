@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Curriculum vitae · Anna Bianchi</title>
+<style>
+  /* Doppia colonna: racconto a sinistra, competenze a tasselli a destra, una forma morbida dietro il nome. */
+  /* Il foglio non ha margini: lo spazio sopra e sotto il testo lo danno la testa e il piede della tabella, che si ripetono
+     a ogni pagina (cosi' la riga dell'autorizzazione, fissata al fondo del foglio, cade giusta su tutte le pagine). */
+  @page { size: A4; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; position: relative; font-family: "Segoe UI", Calibri, sans-serif; font-size: 9.2pt; color: #1f2933; line-height: 1.4; }
+  .forma { position: absolute; top: 0; left: 0; width: 118mm; height: 46mm; z-index: -1; }
+  .pagina { padding: 2mm 14mm 0 15mm; }
+  .testa { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 9px; margin-bottom: 6px; }
+  .testa img { width: 116px; height: 116px; object-fit: cover; border-radius: 10px; }
+  h1 { margin: 0; font-size: 25pt; font-weight: 700; color: #12385b; }
+  .ruolo { margin: 1px 0 0; font-size: 12.5pt; font-weight: 600; color: #1b7f8c; }
+  .sotto { margin: 0; color: #52606d; }
+  /* I contatti vanno a capo interi, e il puntino che finirebbe a inizio riga resta nascosto fuori dal bordo sinistro. */
+  .contatti { margin: 6px 0 0; font-size: 8.6pt; color: #3e4c59; overflow: hidden; }
+  .contatti div { display: flex; flex-wrap: wrap; margin-left: -18px; }
+  .contatti span { white-space: nowrap; }
+  .contatti span::before { content: "•"; display: inline-block; width: 18px; text-align: center; }
+  /* La colonna di destra e' affiancata, non una griglia: quando finisce, il racconto riprende tutta la larghezza del foglio
+     invece di lasciare mezza pagina vuota nelle pagine seguenti. */
+  .lato { float: right; width: 62mm; margin: 0 0 4mm 9mm; overflow-wrap: anywhere; }
+  .colonne::after { content: ""; display: block; clear: both; }
+  h2 { margin: 12px 0 5px; font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; color: #12385b; break-after: avoid; break-inside: avoid; }
+  h2::after { content: ""; display: block; height: 2px; width: 26px; background: #1b7f8c; margin-top: 3px; border-radius: 2px; }
+  p { margin: 0; }
+  /* un'esperienza lunga puo' continuare nella pagina dopo (altrimenti lascerebbe mezza pagina vuota): restano uniti
+     l'intestazione con la prima voce e ogni singola voce */
+  .exp { margin: 0 0 8px; }
+  .riga { display: flex; justify-content: space-between; gap: 8px; break-after: avoid; }
+  .riga b { color: #12385b; font-size: 10pt; }
+  .periodo { color: #52606d; font-size: 8.4pt; white-space: nowrap; }
+  .azienda { color: #1b7f8c; font-weight: 600; margin: 0 0 2px; break-after: avoid; }
+  ul { margin: 2px 0 0; padding-left: 14px; }
+  li { margin: 1.5px 0; break-inside: avoid; }
+  .tec { break-before: avoid; margin-top: 2px; font-size: 8.5pt; color: #3e4c59; }
+  .gruppo { margin: 0 0 7px; break-inside: avoid; }
+  .area { font-size: 8.2pt; font-weight: 700; color: #52606d; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 3px; }
+  .tassello { display: inline-block; background: #e7f2f5; color: #12385b; border-radius: 10px; padding: 1px 7px; margin: 1px 3px 2px 0; font-size: 8.3pt; }
+  /* una voce lunga (una frase) non sta bene in un tassello: va come riga di testo con un filetto a sinistra */
+  .tassello.frase { display: block; background: none; border-radius: 0; border-left: 2px solid #b9dbe2; padding: 0 0 0 6px; margin: 3px 0; line-height: 1.3; }
+  .k { margin: 3px 0; font-size: 8.8pt; }
+  .fine { margin-top: 12px; font-size: 7.8pt; color: #52606d; }
+  /* L'autorizzazione al trattamento dei dati sta in fondo a OGNI pagina stampata: la riga e' fissata al fondo del foglio
+     e il piede della tabella, che si ripete a ogni pagina, le tiene libero lo spazio. Nell'anteprima sta in fondo al testo. */
+  .foglio { width: 100%; border-collapse: collapse; }
+  .foglio td { padding: 0; }
+  .foglio thead td { height: 13mm; }
+  .foglio tfoot td { height: 12mm; }
+  .piede { position: fixed; left: 15mm; right: 14mm; bottom: 4.5mm; margin: 0; text-align: center; font-style: italic; white-space: nowrap; font-size: 6.5pt; color: #7b8794; }
+  /* Anteprima a schermo come il foglio stampato (29/11/2026): il foglio e' alto almeno un A4, autorizzazione e «Realizzato
+     con» stanno in fondo alla prima pagina se il CV ci sta, altrimenti dopo il testo (il piede della tabella tiene lo spazio). */
+  @media screen {
+    body { position: relative; min-height: 297mm; box-sizing: border-box; }
+    .piede { position: absolute; }
+    .credito { position: absolute; left: 0; width: 100%; bottom: 1.2mm; margin: 0; }
+  }
+  /* luogo e data a sinistra, lo spazio per la firma a destra */
+  .conFirma { margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; break-inside: avoid; }
+  .firma { white-space: nowrap; }
+  .exp { break-inside: auto; }
+  .tec { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  .conFirma { break-before: avoid; }
+  /* «Realizzato con...»: in piccolo, in fondo, sotto l'autorizzazione e SOLO sull'ultima pagina. Nella stampa e' fissato al
+     foglio, quindi c'e' su tutte, ma dietro al piede della tabella: nelle pagine intermedie il piede sta in fondo e lo copre,
+     nell'ultima segue il testo e lo lascia vedere (se il testo riempie tutta l'ultima pagina, resta coperto). */
+  .credito { margin: 14px 0 0; text-align: center; font-style: italic; font-size: 6pt; color: #9aa5b1; }
+  .credito a { color: inherit; text-decoration: none; }
+  @media print {
+    .credito { position: fixed; left: 0; width: 100%; bottom: 1.2mm; margin: 0; z-index: -1; }
+    .foglio tfoot td { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<svg class="forma" viewBox="0 0 118 46" preserveAspectRatio="none"><path d="M0 0 H92 C86 14 68 22 48 27 C28 32 10 36 0 46 Z" fill="#e3eef9"/></svg>
+<table class="foglio"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td>
+<div class="pagina">
+<div class="testa">
+  <div>
+    <h1>Anna Bianchi</h1>
+    <p class="ruolo">Sviluppatrice backend Java</p>
+    <p class="sotto">Microservizi · Integrazioni · Manutenzione applicativa</p>
+    <div class="contatti"><div><span>Verona, Italia</span><span>+39 333 0000000</span><span>anna.bianchi@esempio.it</span><span>annabianchi.esempio.it</span></div></div>
+  </div>
+  
+</div>
+<div class="colonne">
+  <div class="lato">
+    <h2>Competenze</h2>
+    <div class="gruppo"><div class="area">Backend</div><span class="tassello">Java</span><span class="tassello">Spring Boot</span><span class="tassello">Spring MVC</span><span class="tassello">Hibernate/JPA</span><span class="tassello">REST</span></div>
+    <div class="gruppo"><div class="area">Database</div><span class="tassello">PostgreSQL</span><span class="tassello">Oracle</span><span class="tassello">MySQL</span></div>
+    <div class="gruppo"><div class="area">Strumenti</div><span class="tassello">Git</span><span class="tassello">Maven</span><span class="tassello">Jenkins</span><span class="tassello">Docker</span><span class="tassello">JUnit</span></div>
+    <h2>Formazione</h2>
+    <p class="k"><b>2017 </b><span>Laurea triennale in Informatica</span><span>, Università di Esempio</span></p>
+    <p class="k"><b>2014 </b><span>Diploma di perito informatico</span><span>, I.T.I. di Esempio</span></p>
+    <h2>Lingue</h2>
+    <p class="k"><b>Italiano</b> · <span>madrelingua</span></p>
+    <p class="k"><b>Inglese</b> · <span>B2</span></p>
+    <p class="k"><b>Tedesco</b> · <span>scolastico</span></p>
+    <h2>Altro</h2><p class="k">Patente di guida B</p>
+  </div>
+  <div>
+    <h2>Profilo</h2><p>Sviluppatrice Java con otto anni di esperienza su applicazioni gestionali e bancarie. Mi occupo di servizi REST, integrazioni tra sistemi e manutenzione di applicazioni in produzione, in team Agile e a contatto con il cliente. (CV di esempio: dati inventati.)</p>
+    
+    <h2>Esperienza professionale</h2>
+    <div class="exp">
+      <div class="riga"><b>Sviluppatrice backend</b><span class="periodo">03/2021 – in corso</span></div>
+      <p class="azienda">Esempio Software S.r.l.</p>
+      <ul><li>Sviluppo e manutenzione di servizi REST per la gestione degli ordini, con Spring Boot e PostgreSQL.</li><li>Analisi e correzione delle segnalazioni in produzione, con monitoraggio dei log.</li><li>Revisione del codice e affiancamento di due colleghi junior.</li></ul>
+      <p class="tec"><b>Tecnologie: </b><span>Java 17, Spring Boot, PostgreSQL, Docker, Git, Jenkins</span></p>
+    </div>
+    <div class="exp">
+      <div class="riga"><b>Programmatrice Java</b><span class="periodo">09/2017 – 02/2021</span></div>
+      <p class="azienda">Banca di Prova S.p.A.</p>
+      <ul><li>Manutenzione correttiva ed evolutiva di un applicativo di sportello.</li><li>Migrazione di procedure batch da PL/SQL a Java.</li></ul>
+      <p class="tec"><b>Tecnologie: </b><span>Java 8, Spring MVC, Oracle, Hibernate, Maven</span></p>
+    </div>
+    <h2>Risultati principali</h2>
+    <ul><li>Tempi di risposta del servizio ordini ridotti dopo la revisione delle query.</li></ul>
+  </div>
+</div>
+<p class="fine conFirma"><span>Verona, 24 novembre 2026</span><span class="firma">Firma: ______________________________</span></p>
+</div>
+</td></tr></tbody></table>
+<p class="piede">Autorizzo il trattamento dei dati personali contenuti nel mio curriculum vitae ai sensi del D.Lgs. 196/2003 e del GDPR (Regolamento UE 2016/679).</p>
+<p class="credito">Realizzato con l’aiuto di Job Tracker · <a href="https://jobtrackerapp.it/">jobtrackerapp.it</a></p>
+</body>
+</html>

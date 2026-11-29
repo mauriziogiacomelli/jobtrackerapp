@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Curriculum vitae · Anna Bianchi</title>
+<style>
+  /* Europeo: la struttura del formato europeo (date a sinistra, tabella delle lingue A1-C2). Nessun logo ne' nome ufficiale:
+     il file ufficiale si ottiene solo dall'editor dell'Unione europea. */
+  /* come nel modello semplice: niente margini del foglio, lo spazio lo da' la tabella */
+  @page { size: A4; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #222; line-height: 1.38; }
+  .testa { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .testa img { width: 108px; height: 108px; object-fit: cover; }
+  h1 { margin: 0; font-size: 22pt; color: #0e4194; }
+  .ruolo { margin: 2px 0 0; font-size: 12pt; }
+  .contatti { margin: 8px 0 0; padding: 5px 0; border-top: 2px solid #0e4194; border-bottom: 1px solid #c5cbe0; font-size: 9.3pt; }
+  h2 { margin: 15px 0 5px; font-size: 11.5pt; letter-spacing: 1px; text-transform: uppercase; color: #0e4194; border-bottom: 2px solid #0e4194; break-after: avoid; }
+  p { margin: 0; }
+  .voce { display: grid; grid-template-columns: 31mm 1fr; margin: 0 0 8px; break-inside: avoid; }
+  .quando { font-size: 9.3pt; font-weight: 700; color: #444; padding-top: 1px; }
+  .cosa { border-left: 2px solid #d4d9e6; padding-left: 10px; }
+  .cosa b.t { color: #0e4194; font-size: 10.8pt; }
+  .azienda { font-style: italic; color: #333; }
+  ul { margin: 3px 0 0; padding-left: 15px; }
+  li { margin: 1.5px 0; }
+  .tec { margin-top: 2px; font-size: 9pt; }
+  table.lingue { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  table.lingue td, table.lingue th { border: 1px solid #c5cbe0; padding: 3px 6px; text-align: center; font-size: 9.2pt; }
+  table.lingue th { background: #eef1f9; color: #0e4194; font-weight: 400; font-size: 8.6pt; }
+  table.lingue td.l { text-align: left; font-weight: 700; }
+  .nota { margin-top: 3px; font-size: 8.3pt; color: #555; }
+  .griglia { display: grid; grid-template-columns: 42mm 1fr; gap: 2px 10px; }
+  .griglia b { font-weight: 700; }
+  .fine { margin-top: 16px; font-size: 8.6pt; color: #444; }
+  /* L'autorizzazione al trattamento dei dati sta in fondo a OGNI pagina stampata: la riga e' fissata al fondo del foglio
+     e il piede della tabella, che si ripete a ogni pagina, le tiene libero lo spazio. Nell'anteprima sta in fondo al testo. */
+  .foglio { width: 100%; border-collapse: collapse; }
+  .foglio > tbody > tr > td { padding: 0 18mm; }
+  .foglio > thead > tr > td { height: 15mm; padding: 0; }
+  .foglio > tfoot > tr > td { height: 15mm; padding: 0; }
+  .piede { position: fixed; left: 18mm; right: 18mm; bottom: 7mm; margin: 0; text-align: center; font-style: italic; white-space: nowrap; font-size: 6.5pt; color: #666; }
+  /* Anteprima a schermo come il foglio stampato (29/11/2026): il foglio e' alto almeno un A4, autorizzazione e «Realizzato
+     con» stanno in fondo alla prima pagina se il CV ci sta, altrimenti dopo il testo (il piede della tabella tiene lo spazio). */
+  @media screen {
+    body { position: relative; min-height: 297mm; box-sizing: border-box; }
+    .piede { position: absolute; }
+    .credito { position: absolute; left: 0; width: 100%; bottom: 2.5mm; margin: 0; }
+  }
+  /* luogo e data a sinistra, lo spazio per la firma a destra */
+  .conFirma { margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; break-inside: avoid; }
+  .firma { white-space: nowrap; }
+  .voce.lunga { break-inside: auto; }
+  .azienda { break-after: avoid; }
+  li { break-inside: avoid; }
+  .tec { break-before: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  .conFirma { break-before: avoid; }
+  /* «Realizzato con...»: in piccolo, in fondo, sotto l'autorizzazione e SOLO sull'ultima pagina. Nella stampa e' fissato al
+     foglio, quindi c'e' su tutte, ma dietro al piede della tabella: nelle pagine intermedie il piede sta in fondo e lo copre,
+     nell'ultima segue il testo e lo lascia vedere (se il testo riempie tutta l'ultima pagina, resta coperto). */
+  .credito { margin: 14px 0 0; text-align: center; font-style: italic; font-size: 6pt; color: #9aa5b1; }
+  .credito a { color: inherit; text-decoration: none; }
+  @media print {
+    .credito { position: fixed; left: 0; width: 100%; bottom: 2.5mm; margin: 0; z-index: -1; }
+    .foglio > tfoot > tr > td { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<table class="foglio"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td>
+<div class="testa">
+  <div>
+    <h1>Anna Bianchi</h1>
+    <p class="ruolo"><b>Sviluppatrice backend Java</b><span> · Microservizi · Integrazioni · Manutenzione applicativa</span></p>
+  </div>
+  
+</div>
+<p class="contatti"><span><span>Residenza: Verona, Italia</span><span> · </span></span><span><span>Cellulare: +39 333 0000000</span><span> · </span></span><span><span>E-mail: anna.bianchi@esempio.it</span><span> · </span></span><span><span>Sito: annabianchi.esempio.it</span></span></p>
+
+<h2>Profilo</h2><p>Sviluppatrice Java con otto anni di esperienza su applicazioni gestionali e bancarie. Mi occupo di servizi REST, integrazioni tra sistemi e manutenzione di applicazioni in produzione, in team Agile e a contatto con il cliente. (CV di esempio: dati inventati.)</p>
+
+
+<h2>Esperienza professionale</h2>
+<div class="voce lunga">
+  <div class="quando">03/2021 – in corso</div>
+  <div class="cosa">
+    <p><b class="t">Sviluppatrice backend</b></p>
+    <p class="azienda">Esempio Software S.r.l.</p>
+    <ul><li>Sviluppo e manutenzione di servizi REST per la gestione degli ordini, con Spring Boot e PostgreSQL.</li><li>Analisi e correzione delle segnalazioni in produzione, con monitoraggio dei log.</li><li>Revisione del codice e affiancamento di due colleghi junior.</li></ul>
+    <p class="tec"><b>Tecnologie: </b><span>Java 17, Spring Boot, PostgreSQL, Docker, Git, Jenkins</span></p>
+  </div>
+</div>
+<div class="voce lunga">
+  <div class="quando">09/2017 – 02/2021</div>
+  <div class="cosa">
+    <p><b class="t">Programmatrice Java</b></p>
+    <p class="azienda">Banca di Prova S.p.A.</p>
+    <ul><li>Manutenzione correttiva ed evolutiva di un applicativo di sportello.</li><li>Migrazione di procedure batch da PL/SQL a Java.</li></ul>
+    <p class="tec"><b>Tecnologie: </b><span>Java 8, Spring MVC, Oracle, Hibernate, Maven</span></p>
+  </div>
+</div>
+
+<h2>Istruzione, formazione e certificazioni</h2>
+<div class="voce">
+  <div class="quando">2017</div>
+  <div class="cosa"><p><b>Laurea triennale in Informatica</b></p><p style="font-size:9.3pt;color:#333">Università di Esempio</p></div>
+</div>
+<div class="voce">
+  <div class="quando">2014</div>
+  <div class="cosa"><p><b>Diploma di perito informatico</b></p><p style="font-size:9.3pt;color:#333">I.T.I. di Esempio</p></div>
+</div>
+
+<h2>Competenze linguistiche</h2>
+<p><b>Lingua madre: </b><span>Italiano</span></p>
+
+
+<table class="lingue">
+  <tr><th rowspan="2"></th><th colspan="2">COMPRENSIONE</th><th rowspan="2">PRODUZIONE ORALE</th><th rowspan="2">PRODUZIONE SCRITTA</th></tr>
+  <tr><th>Ascolto</th><th>Lettura</th></tr>
+  
+  <tr>
+    <td class="l">Inglese</td>
+    
+      <td>B2</td><td>B2</td>
+      <td>B1</td><td>B2</td>
+    
+    
+  </tr>
+  <tr>
+    <td class="l">Tedesco</td>
+    
+    <td colspan="4">scolastico</td>
+  </tr>
+</table>
+<p class="nota">Livelli del Quadro comune europeo di riferimento: A1-A2 base · B1-B2 intermedio · C1-C2 avanzato. «—» = livello non dichiarato.</p>
+
+<h2>Competenze digitali e tecniche</h2>
+<div class="griglia"><b>Backend</b><span>Java, Spring Boot, Spring MVC, Hibernate/JPA, REST</span><b>Database</b><span>PostgreSQL, Oracle, MySQL</span><b>Strumenti</b><span>Git, Maven, Jenkins, Docker, JUnit</span></div>
+
+<h2>Risultati principali</h2>
+<ul><li>Tempi di risposta del servizio ordini ridotti dopo la revisione delle query.</li></ul>
+
+<h2>Altre informazioni</h2><p>Patente di guida B</p>
+
+<p class="fine conFirma"><span>Verona, 24 novembre 2026</span><span class="firma">Firma: ______________________________</span></p>
+</td></tr></tbody></table>
+<p class="piede">Autorizzo il trattamento dei dati personali contenuti nel mio curriculum vitae ai sensi del D.Lgs. 196/2003 e del GDPR (Regolamento UE 2016/679).</p>
+<p class="credito">Realizzato con l’aiuto di Job Tracker · <a href="https://jobtrackerapp.it/">jobtrackerapp.it</a></p>
+</body>
+</html>
