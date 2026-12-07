@@ -61,6 +61,17 @@
     .foglio tfoot td { background: #fff; }
   }
 </style>
+<style>
+  /* Esempio pubblico della demo: in stampa (e nel PDF) ogni pagina porta la scritta ESEMPIO. A schermo non si vede. */
+  .filigrana-demo { display: none; }
+  @media print {
+    .filigrana-demo { display: flex; position: fixed; inset: 0; z-index: 9999; flex-direction: column; align-items: center;
+      justify-content: center; gap: 4mm; pointer-events: none; transform: rotate(-32deg); font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700; color: rgba(200, 30, 30, .20); text-align: center; }
+    .filigrana-demo b { font-size: 78pt; letter-spacing: .12em; line-height: 1; }
+    .filigrana-demo span { font-size: 20pt; }
+  }
+</style>
 </head>
 <body>
 <table class="foglio"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td>
@@ -120,5 +131,6 @@
 </td></tr></tbody></table>
 <p class="piede">Autorizzo il trattamento dei dati personali contenuti nel mio curriculum vitae ai sensi del D.Lgs. 196/2003 e del GDPR (Regolamento UE 2016/679).</p>
 <p class="credito">Realizzato con l’aiuto di Job Tracker · <a href="https://jobtrackerapp.it/">jobtrackerapp.it</a></p>
+<div class="filigrana-demo" aria-hidden="true"><b>ESEMPIO</b><span>jobtrackerapp.it</span></div>
 </body>
 </html>
