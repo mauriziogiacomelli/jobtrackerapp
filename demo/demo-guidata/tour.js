@@ -196,7 +196,7 @@
     {
       scheda: 'fine', schermata: 'dashboard', peso: 1.8,
       titolo: 'Pronto a provarlo?',
-      testo: 'Job Tracker è su invito: chiedi la prova gratuita e l\'agente comincia a cercare per te. Se vuoi prima '
+      testo: 'Chiedi la prova gratuita e l\'agente comincia a cercare per te. Se vuoi prima '
         + 'curiosare, apri la demo interattiva con i dati di esempio.',
       extra: '<div class="scheda-finale">'
         + '<a class="viola esterno" href="../helloworld"><span class="mi" aria-hidden="true">rocket_launch</span>Richiedi la prova gratuita</a>'
