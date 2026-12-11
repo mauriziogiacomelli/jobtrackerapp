@@ -921,3 +921,77 @@ dl.campi dd { margin: 0; }
   .avanzamento-barra { transition: none; }
   .campo.scritto .valore.scritto::after { animation: none; }
 }
+
+/* ---------- Quanto fa per te: requisiti «Ce l'ho» (come offerta-dettaglio.component.ts dell'app) ---------- */
+.per-te { position: relative; margin-bottom: 20px; padding: 16px 18px; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--jt-accento), transparent 55%); background: color-mix(in srgb, var(--jt-accento), transparent 92%); }
+.per-te-titolo { display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; margin-bottom: 16px; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--jt-testo-secondario); }
+.per-te .match-c { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; padding: 3px 12px; border-radius: 999px;
+  font-size: 0.92rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.per-te .match-c .mi { width: 17px; height: 17px; font-size: 17px; }
+.per-te .match-c.medio { color: #3a2300; background: #f0b45a; }
+.per-te .conta { margin-right: 10px; font-size: 0.85rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.requisiti { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.requisiti li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 8px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; border: 2px solid; }
+.requisiti .mi { width: 18px; height: 18px; font-size: 18px; flex: none; }
+.requisiti .piu { width: 16px; height: 16px; font-size: 16px; opacity: 0.7; }
+.requisiti .hai { color: #5fd38d; border-color: #5fd38d; background: color-mix(in srgb, #5fd38d, transparent 88%); }
+.requisiti .manca { color: #f0b45a; border-color: #f0b45a; background: color-mix(in srgb, #f0b45a, transparent 88%); }
+.requisiti .boh { color: var(--jt-testo-secondario); border-color: color-mix(in srgb, var(--jt-testo-secondario), transparent 50%); }
+.requisiti .gradito { border-style: dashed; background: none; }
+.legenda { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.8rem; }
+.legenda > span { display: inline-flex; align-items: center; gap: 6px; }
+.legenda .hai { color: #5fd38d; } .legenda .manca { color: #f0b45a; } .legenda .boh { color: var(--jt-testo-secondario); }
+.legenda .segno { display: inline-flex; align-items: center; justify-content: center; width: 16px; flex: none; }
+.legenda .segno.pieno::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.legenda .segno.tratteggio::before { content: ''; width: 14px; border-top: 2px dashed currentColor; }
+.per-te .aiuto { margin: 8px 0 0; font-size: 0.85rem; color: var(--jt-testo-secondario); }
+.per-te .aiuto.info { display: flex; align-items: flex-start; gap: 6px; color: #fff; }
+.per-te .aiuto.info .mi { flex: none; width: 18px; height: 18px; font-size: 18px; margin-top: 1px; color: #fff; }
+.per-te .gap { margin: 12px 0 0; }
+.per-te .gap.da-verificare { margin-top: 18px; }
+.per-te .da-verificare .testo { display: block; background: #0d3fa6; color: #fff; padding: 10px 14px; border-radius: 6px; line-height: 1.4; }
+
+/* ---------- CV su misura (come cv-su-misura.component.ts dell'app, con dati di esempio) ---------- */
+.voce .su-misura { font-family: Georgia, 'Times New Roman', serif; color: var(--jt-viola); font-weight: 400; }
+.voce .novita { margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: #3a2300; background: #f0b45a; }
+.titolo-cv { display: flex; align-items: center; gap: 12px; }
+.titolo-cv .mi { width: 44px; height: 44px; font-size: 44px; color: var(--jt-accento); }
+.titolo-cv .su-misura { display: block; font-size: 0.7em; line-height: 1; color: var(--jt-viola); font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+.cv-banner { margin: 8px 0 12px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--jt-accento), transparent 45%); border-radius: 12px;
+  background: color-mix(in srgb, var(--jt-accento), transparent 90%); color: var(--jt-accento); font-weight: 600; }
+.cv-intro { margin: 0 0 16px; max-width: 62ch; }
+.cv-titolo { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 1.15rem; font-weight: 500; }
+.cv-riga { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.cv-link { color: var(--jt-accento); font-weight: 500; }
+.cv-nota { margin: 0 0 8px; font-size: 0.9rem; }
+.cv-scelta { display: flex; align-items: flex-start; gap: 16px; }
+.cv-scelta .campo { flex: 1; margin-bottom: 0; }
+.cv-scelta .pulsante { margin-top: 6px; flex: none; }
+.cv-avviso { display: flex; align-items: center; gap: 12px; margin: 12px 0; padding: 12px 14px; border-left: 3px solid #f78c6c; background: rgb(247 140 108 / 14%); }
+.cv-avviso .mi { flex: none; }
+.cv-sotto { margin: 16px 0 8px; font-size: 1rem; font-weight: 700; }
+.cv-elenco { margin: 0; padding-left: 22px; }
+.cv-tabella { width: 100%; border-collapse: collapse; }
+.cv-tabella th { text-align: left; padding: 10px 8px; font-weight: 500; color: var(--jt-testo-secondario); border-bottom: 1px solid var(--jt-bordo); }
+.cv-tabella td { padding: 10px 8px; border-bottom: 1px solid var(--jt-bordo); }
+.cv-gap { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; color: #fff; background: #d6475b; }
+.cv-aggiungi { display: inline-flex; align-items: center; gap: 4px; padding: 1px 10px 1px 4px; border: 1px dashed var(--jt-accento); border-radius: 999px;
+  font-size: 0.8rem; font-weight: 600; color: var(--jt-accento); }
+.cv-aggiungi .mi { width: 16px; height: 16px; font-size: 16px; }
+.cv-soddisfatti { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 12px; border: 1px solid #5fd38d; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 700; color: #5fd38d; }
+.cv-soddisfatti .mi { width: 18px; height: 18px; font-size: 18px; }
+.cv-griglia-modelli { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.cv-modello { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--jt-bordo); border-radius: 12px; font-size: 0.9rem; }
+.cv-modello strong { font-size: 1rem; }
+.cv-modello span { color: var(--jt-testo-secondario); }
+.cv-modello.scelto { border-color: var(--jt-accento); background: color-mix(in srgb, var(--jt-accento), transparent 88%); }
+.telefono .cv-scelta { flex-direction: column; }
+.telefono .cv-griglia-modelli { grid-template-columns: 1fr 1fr; }
+.telefono .cv-tabella th, .telefono .cv-tabella td { padding: 8px 4px; font-size: 0.85rem; }
+.telefono .cv-aggiungi { font-size: 0.72rem; white-space: nowrap; }
+.voce[data-vai="cv"] { gap: 12px; padding-right: 10px; white-space: nowrap; }
+.voce[data-vai="cv"] .novita { padding: 0 6px; font-size: 0.58rem; }

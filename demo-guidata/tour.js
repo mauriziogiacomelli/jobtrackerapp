@@ -5,7 +5,7 @@
  *   ?auto=1               avanza da solo (pulsanti Avanti/Indietro nascosti), per registrare un video; un clic passa subito al passo dopo
  *   ?ritmo=5              secondi per passo in automatico (predefinito 4; alcuni passi lunghi durano un po' di piu')
  *   ?ciclo=1              in automatico, finito il giro ricomincia dall'inizio
- *   ?pulito=1             nasconde anche il contatore "4 / 25"
+ *   ?pulito=1             nasconde anche il contatore "4 / 15"
  *   ?passo=7              apre direttamente il passo 7 (per registrare una scena sola)
  *   ?formato=verticale    impaginazione da telefono per un video 1080x1920
  * Tasti: freccia destra o Spazio avanti, freccia sinistra indietro, Esc chiude il giro.
@@ -106,101 +106,65 @@
         + '</div>',
     },
     {
-      schermata: 'dashboard', bersaglio: ['#numeri'],
+      schermata: 'dashboard', bersaglio: ['#numeri', '#testa-nuove'], peso: 1.2,
       titolo: 'Tutto a colpo d\'occhio',
       testo: 'Quante offerte l\'agente ti ha segnalato, quante negli ultimi 7 giorni, le candidature aperte e quelle arrivate '
-        + 'al colloquio. Ogni riquadro apre il suo elenco.',
+        + 'al colloquio. Sotto trovi le nuove da vedere: quando le hai guardate, <strong>Segna tutte come viste</strong> fa pulizia.',
     },
     {
-      schermata: 'dashboard', bersaglio: ['#testa-nuove'],
-      titolo: 'Nuove da vedere',
-      testo: 'In cima trovi le offerte appena trovate e non ancora aperte, con il loro numero. Quando le hai guardate, '
-        + '<strong>Segna tutte come viste</strong> fa pulizia.',
+      schermata: 'dashboard', bersaglio: [PRIMA_SCHEDA], peso: 1.6,
+      titolo: 'Ogni offerta in una scheda',
+      testo: '<strong>NUOVA</strong> segnala un\'offerta che non hai ancora aperto; il <strong>match</strong> (alto, medio o basso) '
+        + 'dice quanto corrisponde al tuo profilo. Il compenso è in evidenza e <strong>verificata</strong> vuol dire che l\'agente '
+        + 'ha controllato che l\'annuncio sia ancora attivo. Non ti interessa? <strong>Scarta</strong> la toglie dagli elenchi '
+        + 'e puoi annullare subito. L\'icona in alto a destra apre l\'annuncio originale, il resto della scheda apre il dettaglio.',
     },
     {
-      schermata: 'dashboard', bersaglio: [PRIMA_SCHEDA + ' .testa'],
-      titolo: 'Novità e match',
-      testo: 'L\'etichetta <strong>NUOVA</strong> segnala un\'offerta che non hai ancora aperto. Il <strong>match</strong> '
-        + '(alto, medio o basso) dice quanto corrisponde al tuo profilo e, se l\'hai caricato, al tuo CV.',
+      schermata: 'offerte', bersaglio: ['#filtro-ricerca', '#filtro-cerca'], azione: scriviNelCampo, peso: 1.2,
+      titolo: 'Trova quello che cerchi',
+      testo: 'Ogni ricerca ha i suoi risultati: scegli la predefinita (con la stella viola), un\'altra o tutte insieme. '
+        + 'Scrivendo una parte del nome dell\'azienda o del ruolo, per esempio «Delta» o «Java», l\'elenco si restringe mentre scrivi.',
     },
     {
-      schermata: 'dashboard', bersaglio: [PRIMA_SCHEDA + ' .compenso', PRIMA_SCHEDA + ' .fatti', PRIMA_SCHEDA + ' .etichette'],
-      titolo: 'L\'essenziale, subito',
-      testo: 'Il compenso è in evidenza; sotto ci sono modalità di lavoro, contratto e da quanto è pubblicato l\'annuncio. '
-        + '<strong>verificata</strong> vuol dire che l\'agente ha controllato che l\'annuncio sia ancora attivo.',
+      schermata: 'offerte', bersaglio: ['#filtro-tipo', '#filtro-match', '#filtro-stato', '#filtro-ordina', '#interruttori'], peso: 1.5,
+      titolo: 'Filtri e ordine',
+      testo: 'Filtra per tipo (<strong>Freelance / P.IVA</strong>, <strong>Dipendente</strong> o <strong>Spunto</strong>), per match '
+        + 'e per stato: di partenza vedi tutto tranne le offerte scartate e chiuse. Ordini per offerte trovate, segnalate o '
+        + 'pubblicate di recente, oppure per azienda; gli interruttori mostrano solo le nuove, o anche quelle a cui ti sei già candidato.',
     },
     {
-      schermata: 'dashboard', bersaglio: [PRIMA_SCHEDA],
-      titolo: 'Scarta o apri l\'annuncio',
-      testo: 'Non ti interessa? <strong>Scarta</strong> la toglie dagli elenchi e l\'agente non te la riproporrà; puoi '
-        + 'annullare subito. L\'icona in alto a destra apre l\'annuncio originale, il resto della scheda apre il dettaglio.',
-    },
-    {
-      schermata: 'dashboard', bersaglio: ['#da-sollecitare'],
-      titolo: 'Da sollecitare',
-      testo: 'Le candidature inviate da più di 10 giorni e ancora senza risposta compaiono qui: è il momento giusto per un '
-        + 'sollecito gentile.',
-    },
-    {
-      schermata: 'offerte', bersaglio: ['#filtro-ricerca', '#tendina-ricerca'], apri: 'tendina-ricerca',
-      titolo: 'Quale ricerca guardare',
-      testo: 'Ogni ricerca ha i suoi risultati. Scegli la predefinita (con la stella viola), un\'altra delle tue ricerche '
-        + 'oppure tutte insieme.',
-    },
-    {
-      schermata: 'offerte', bersaglio: ['#filtro-cerca'], azione: scriviNelCampo,
-      titolo: 'Cerca azienda o ruolo',
-      testo: 'Scrivi una parte del nome dell\'azienda o del ruolo, per esempio «Delta» o «Java», e l\'elenco si restringe '
-        + 'mentre scrivi.',
-    },
-    {
-      schermata: 'offerte', bersaglio: ['#filtro-tipo', '#tendina-tipo'], apri: 'tendina-tipo',
-      titolo: 'Tipo',
-      testo: '<strong>Freelance / P.IVA</strong>, <strong>Dipendente</strong> oppure <strong>Spunto</strong>: gli spunti '
-        + 'sono annunci interessanti ma senza data o senza un link diretto, da verificare prima di candidarti.',
-    },
-    {
-      schermata: 'offerte', bersaglio: ['#filtro-match', '#tendina-match'], apri: 'tendina-match',
-      titolo: 'Match',
-      testo: 'Mostra solo le offerte con match alto, medio o basso rispetto al tuo profilo: comodo quando hai poco tempo e '
-        + 'vuoi partire dalle migliori.',
-    },
-    {
-      schermata: 'offerte', bersaglio: ['#filtro-stato', '#tendina-stato'], apri: 'tendina-stato', peso: 1.4,
-      titolo: 'Stato',
-      testo: 'Di partenza vedi tutto tranne le offerte scartate. Puoi guardare solo le attive, le chiuse o quelle non ancora '
-        + 'verificate, e ritrovare quelle che hai scartato tu. Con <strong>Scartata dall\'agente</strong> vedi gli annunci '
-        + 'che l\'agente non ti ha proposto, con il motivo.',
-    },
-    {
-      schermata: 'offerte', bersaglio: ['#filtro-ordina', '#tendina-ordina', '#interruttori'], apri: 'tendina-ordina',
-      titolo: 'Ordine e interruttori',
-      testo: 'Ordina per offerte trovate, segnalate o pubblicate di recente, oppure per azienda. Gli interruttori mostrano '
-        + 'solo le nuove, o anche quelle a cui ti sei già candidato.',
-    },
-    {
-      schermata: 'dettaglio', bersaglio: ['#azioni-dettaglio'],
+      schermata: 'dettaglio', bersaglio: ['#azioni-dettaglio', '#per-te'], peso: 1.6,
       titolo: 'La scheda dell\'offerta',
-      testo: 'Aprendo un\'offerta trovi tutti i dettagli. Da qui apri l\'annuncio originale, registri la candidatura con '
-        + '<strong>Mi sono candidato</strong> oppure scarti l\'offerta con <strong>Non mi interessa</strong>.',
+      testo: 'Aprendo un\'offerta trovi tutti i dettagli. In alto apri l\'annuncio originale, registri la candidatura con '
+        + '<strong>Mi sono candidato</strong> o scarti con <strong>Scarta</strong>. Nel riquadro l\'agente confronta i requisiti '
+        + 'dell\'annuncio con il tuo profilo: quelli <strong>verdi</strong> ce li hai già, quelli <strong>arancio</strong> ti '
+        + 'mancano, quelli <strong>grigi</strong> non risultano dal tuo profilo.',
     },
     {
-      schermata: 'dettaglio', bersaglio: ['#dt-match', '#dd-match', '#dt-gap', '#dd-gap', '#dt-verifica', '#dd-verifica'],
-      titolo: 'Cosa ti manca',
-      testo: 'Il <strong>gap rispetto al profilo</strong> dice cosa chiede l\'annuncio che nel tuo profilo non c\'è. Sotto '
-        + 'vedi come l\'agente ha verificato l\'annuncio; se ha qualcosa da segnalarti, lo trovi nelle note.',
+      schermata: 'dettaglio', bersaglio: ['#req-manca', '#req-boh', '#aiuto-requisiti'],
+      titolo: 'Ce l\'hai? Toccalo',
+      testo: 'Se un requisito che non risulta dal tuo profilo ce l\'hai davvero, toccalo: lo aggiungi al tuo profilo, '
+        + 'uno alla volta.',
     },
     {
-      schermata: 'candidature', bersaglio: ['#vista-candidature'],
+      schermata: 'cv', bersaglio: ['#cv-intestazione', '#cv-banner', '#cv-offerta'],
+      titolo: 'Un CV per ogni offerta',
+      testo: 'Adatta il tuo CV all\'offerta che scegli. Se hai già caricato il CV per la ricerca, usiamo quello. '
+        + 'Scegli l\'offerta e premi <strong>Prepara il CV</strong>: bastano uno o due minuti.',
+    },
+    {
+      schermata: 'cv', bersaglio: ['#cv-requisiti', '#cv-modelli'], peso: 1.4,
+      titolo: 'Requisiti e modelli',
+      testo: 'Quello che il tuo CV non dimostra resta un <strong>gap</strong>: se ne manca uno che hai davvero, premi '
+        + '<strong>Ce l\'ho</strong> e scrivilo. Il CV si mostra in quattro modelli (<strong>Semplice</strong>, <strong>Europeo</strong>, '
+        + '<strong>Doppia colonna</strong>, <strong>Barra laterale</strong>), da stampare o salvare in PDF.',
+    },
+    {
+      schermata: 'candidature', bersaglio: ['#vista-candidature', '#cand-orbita', '#cand-greenfield'], peso: 1.5,
       titolo: 'Le tue candidature',
-      testo: 'Ogni candidatura ha il suo stato: Inviata, Colloquio, Offerta ricevuta, Rifiutata, Ritirata o Nessuna risposta. '
-        + 'Con Aperte, Chiuse e Tutte scegli cosa vedere; aprendone una aggiorni lo stato.',
-    },
-    {
-      schermata: 'candidature', bersaglio: ['#cand-orbita', '#cand-greenfield'],
-      titolo: 'Promemoria',
-      testo: 'Dopo 10 giorni senza novità compare <strong>da sollecitare</strong>. Il prossimo passo, come un colloquio '
-        + 'fissato, lo scrivi nella candidatura e lo ritrovi qui.',
+      testo: 'Ogni candidatura ha il suo stato: Inviata, Colloquio, Offerta ricevuta, Rifiutata, Ritirata o Nessuna risposta; '
+        + 'con Aperte, Chiuse e Tutte scegli cosa vedere. Dopo 10 giorni senza novità compare <strong>da sollecitare</strong> '
+        + '(lo trovi anche nella dashboard): il prossimo passo, come un colloquio fissato, lo scrivi nella candidatura.',
     },
     {
       schermata: 'ricerca', bersaglio: ['#ricerca-agente'], azione: premiCercaOra,
@@ -209,39 +173,24 @@
         + '<strong>Cerca ora</strong> lancia subito un giro in più, nei limiti del tuo piano.',
     },
     {
-      schermata: 'ricerca', bersaglio: ['#cosa-cercare'],
-      titolo: 'Ruoli e parole chiave',
-      testo: 'Le parole da cercare negli annunci: ruoli e tecnologie. Scrivi una parola e premi Invio. Se le lasci vuote, '
-        + 'l\'agente le ricava dal profilo.',
+      schermata: 'ricerca', bersaglio: ['#cosa-cercare', '#dove-e-come'], peso: 1.5,
+      titolo: 'Cosa e dove cercare',
+      testo: 'Ruoli e tecnologie da cercare negli annunci: se le lasci vuote, l\'agente le ricava dal profilo. Poi modalità di '
+        + 'lavoro, giorni in sede al mese e località accettate; con il contratto compaiono il compenso minimo al giorno o la '
+        + 'RAL minima: gli annunci che offrono meno vengono scartati.',
     },
     {
-      schermata: 'ricerca', bersaglio: ['#dove-e-come'], peso: 1.3,
-      titolo: 'Dove e come',
-      testo: 'Modalità di lavoro, giorni in sede al mese e località accettate. Con il contratto compaiono il compenso minimo '
-        + 'al giorno o la RAL minima: gli annunci che offrono meno vengono scartati.',
+      schermata: 'ricerca', bersaglio: ['#altri-filtri', '#profilo'], peso: 1.5,
+      titolo: 'Cosa escludere e il tuo profilo',
+      testo: 'Parole da escludere (per esempio «stage»), ruoli junior da scartare, età massima degli annunci (se la lasci vuota '
+        + 'vale 30 giorni) e aziende da non proporre. Il profilo, in poche righe e senza dati personali, serve a calcolare '
+        + 'il match e il gap di ogni offerta; in <strong>Da dove parti?</strong> lo fai proporre dal tuo CV.',
     },
     {
-      schermata: 'ricerca', bersaglio: ['#altri-filtri'],
-      titolo: 'Altri filtri',
-      testo: 'Parole da escludere (per esempio «stage»), ruoli junior da scartare, età massima degli annunci (se la lasci '
-        + 'vuota vale 30 giorni) e aziende da non proporre.',
-    },
-    {
-      schermata: 'ricerca', bersaglio: ['#profilo'],
-      titolo: 'Il tuo profilo',
-      testo: 'Competenze ed esperienza in poche righe, senza dati personali: servono a calcolare il match e il gap di ogni '
-        + 'offerta. Se preferisci, in <strong>Da dove parti?</strong> le fai proporre dal tuo CV.',
-    },
-    {
-      schermata: 'impostazioni', bersaglio: ['#colonne-email'],
-      titolo: 'Le email',
-      testo: 'Scegli l\'email del mattino, della sera o entrambe, il match minimo delle offerte da includere e le sezioni da '
-        + 'ricevere. Se spegni un\'email, quel giro di ricerca non si fa.',
-    },
-    {
-      schermata: 'impostazioni', email: true, bersaglio: ['#finestra-email-corpo'], azione: scorriEmail, peso: 1.6,
+      schermata: 'impostazioni', email: true, bersaglio: ['#finestra-email-corpo'], azione: scorriEmail, peso: 1.8,
       titolo: 'Ogni mattina e sera ti arriva questo',
-      testo: 'Un riepilogo con le nuove offerte, quanto corrispondono al tuo profilo e le candidature da sollecitare. Con '
+      testo: 'Scegli l\'email del mattino, della sera o entrambe (se ne spegni una, quel giro di ricerca non si fa). Ti arriva un '
+        + 'riepilogo con le nuove offerte, quanto corrispondono al tuo profilo e le candidature da sollecitare; con '
         + '<strong>Apri nell\'app</strong> vai dritto all\'offerta.',
     },
     {

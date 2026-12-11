@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link rel="stylesheet" href="stile.css?v=5">
+  <link rel="stylesheet" href="stile.css?v=9">
 </head>
 <body>
 <!--
@@ -49,6 +49,7 @@
           <a href="#" class="voce" data-vai="ricerca"><span class="mi" aria-hidden="true">manage_search</span><span>Ricerca</span></a>
           <a href="#" class="voce" data-vai="impostazioni"><span class="mi" aria-hidden="true">tune</span><span>Impostazioni</span></a>
           <a href="#" class="voce"><span class="mi" aria-hidden="true">group</span><span>Utenti</span></a>
+          <a href="#" class="voce" data-vai="cv"><span class="mi" aria-hidden="true">description</span><span>CV <em class="su-misura">su misura</em></span><span class="novita">Novità</span></a>
         </nav>
         <div class="utente">
           <span class="secondario email-utente">demo@example.com</span>
@@ -190,29 +191,112 @@
                 <div class="secondario">Logistica Delta</div>
               </div>
               <div class="azioni" id="azioni-dettaglio">
-                <a class="pulsante contorno" href="#"><span class="mi" aria-hidden="true">open_in_new</span> Apri annuncio</a>
+                <a class="pulsante contorno" href="#"><span class="mi" aria-hidden="true">open_in_new</span> Apri annuncio su example.com</a>
                 <button type="button" class="pulsante pieno"><span class="mi" aria-hidden="true">send</span> Mi sono candidato</button>
-                <button type="button" class="pulsante contorno"><span class="mi" aria-hidden="true">block</span> Non mi interessa</button>
+                <button type="button" class="pulsante contorno"><span class="mi" aria-hidden="true">block</span> Scarta</button>
               </div>
             </div>
 
             <div class="mat-card">
               <div class="mat-card-contenuto spazioso">
+                <section class="per-te" id="per-te" aria-label="Quanto fa per te">
+                  <div class="per-te-titolo" id="per-te-titolo">
+                    <span class="match-c accanto medio"><span class="mi" aria-hidden="true">thumb_up</span>match medio</span>
+                    <span class="conta">hai 4 su 6 requisiti</span>
+                  </div>
+                  <ul class="requisiti" id="requisiti">
+                    <li class="hai"><span class="mi" aria-hidden="true">check_circle</span>Java 21</li>
+                    <li class="hai"><span class="mi" aria-hidden="true">check_circle</span>Spring Boot</li>
+                    <li class="hai"><span class="mi" aria-hidden="true">check_circle</span>AWS</li>
+                    <li class="hai"><span class="mi" aria-hidden="true">check_circle</span>Docker</li>
+                    <li class="manca" id="req-manca"><span class="mi" aria-hidden="true">error</span>Kafka<span class="mi piu" aria-hidden="true">add</span></li>
+                    <li class="boh gradito" id="req-boh"><span class="mi" aria-hidden="true">help</span>Kubernetes<span class="mi piu" aria-hidden="true">add</span></li>
+                  </ul>
+                  <div class="legenda" id="legenda-requisiti">
+                    <span class="hai"><span class="segno pieno" aria-hidden="true"></span>ce l'hai</span>
+                    <span class="manca"><span class="segno pieno" aria-hidden="true"></span>ti manca</span>
+                    <span class="boh"><span class="segno tratteggio" aria-hidden="true"></span>gradito, da verificare</span>
+                  </div>
+                  <p class="aiuto info" id="aiuto-requisiti"><span class="mi" aria-hidden="true">info_outline</span>Se uno di questi ce l'hai, toccalo: lo aggiungi al tuo profilo, uno alla volta.</p>
+                  <p class="gap da-verificare"><span class="testo"><strong>Ti manca:</strong> Kafka</span></p>
+                </section>
+
                 <dl class="campi">
-                  <dt>Tipo</dt><dd>Freelance / P.IVA</dd>
-                  <dt>Pubblicata il</dt><dd>14/11/2026</dd>
-                  <dt>Segnalata il</dt><dd>15/11/2026</dd>
                   <dt>Modalità</dt><dd>Full remote</dd>
                   <dt>Contratto</dt><dd>Freelance</dd>
                   <dt>Compenso</dt><dd>250 €/giorno</dd>
-                  <dt id="dt-match">Match</dt><dd id="dd-match">medio</dd>
-                  <dt id="dt-gap">Gap rispetto al profilo</dt><dd id="dd-gap">Kafka richiesto, Kubernetes nice to have</dd>
-                  <dt id="dt-verifica">Verifica</dt><dd id="dd-verifica">da risultati di ricerca</dd>
+                  <dt>Pubblicata il</dt><dd>14/11/2026</dd>
+                  <dt>Segnalata il</dt><dd>15/11/2026</dd>
                 </dl>
 
                 <div class="campo stato-annuncio" id="stato-annuncio">
                   <span class="nome-campo">Stato annuncio</span>
                   <div class="cornice"><span class="valore">Attiva</span><span class="mi freccia-giu" aria-hidden="true">arrow_drop_down</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ CV SU MISURA ============ -->
+          <section class="schermata" data-schermata="cv" aria-label="CV su misura" hidden>
+            <div class="intestazione" id="cv-intestazione">
+              <h1 class="titolo-cv"><span class="mi" aria-hidden="true">description</span><span>CV <em class="su-misura">su misura</em></span></h1>
+              <button type="button" class="pulsante contorno"><span class="mi" aria-hidden="true">help_outline</span> Come funziona</button>
+            </div>
+            <p class="cv-banner" id="cv-banner">Un CV diverso per ogni offerta, in un paio di minuti.</p>
+            <p class="secondario cv-intro">Prende il CV che hai caricato e lo riordina per l'offerta che scegli: quello che manca resta un «gap». Poi te lo mostra in più modelli grafici, da stampare o salvare in PDF.</p>
+
+            <div class="mat-card" id="cv-tuo">
+              <div class="mat-card-contenuto spazioso">
+                <h2 class="cv-titolo"><span class="mi accento" aria-hidden="true">description</span> Il tuo CV</h2>
+                <div class="cv-riga"><span>Sto usando il CV della ricerca</span><span class="cv-link">Sostituisci</span></div>
+                <p class="secondario cv-nota">Se hai già caricato il CV per la ricerca, usiamo quello: non devi rifare niente. Altrimenti lo carichi qui, in PDF o Word.</p>
+              </div>
+            </div>
+
+            <div class="mat-card" id="cv-offerta">
+              <div class="mat-card-contenuto spazioso">
+                <h2 class="cv-titolo">Per quale offerta</h2>
+                <div class="cv-scelta">
+                  <div class="campo">
+                    <span class="nome-campo">Offerta</span>
+                    <div class="cornice"><span class="valore">Logistica Delta — Backend Engineer Java 21 – migrazione cloud</span><span class="mi freccia-giu" aria-hidden="true">arrow_drop_down</span></div>
+                  </div>
+                  <button type="button" class="pulsante pieno"><span class="mi" aria-hidden="true">auto_fix_high</span> Prepara il CV</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mat-card" id="cv-risultato">
+              <div class="mat-card-contenuto spazioso">
+                <h2 class="cv-titolo">Logistica Delta — Backend Engineer Java 21 – migrazione cloud</h2>
+                <p class="secondario cv-nota">Pronta il 15/11 alle 10:49.</p>
+                <p class="cv-avviso"><span class="mi" aria-hidden="true">fact_check</span> Dai un'occhiata prima di inviarlo: assicurati che ogni frase ti rappresenti.</p>
+                <h3 class="cv-sotto">Cosa è cambiato</h3>
+                <ul class="cv-elenco">
+                  <li>Java 21, Spring Boot e AWS in evidenza nell'esperienza più recente.</li>
+                  <li>Profilo riscritto per un ruolo da remoto: migrazione cloud e lavoro in team distribuito.</li>
+                  <li>Competenze riordinate: prima Java e cloud, poi database e strumenti.</li>
+                </ul>
+                <div id="cv-requisiti">
+                  <h3 class="cv-sotto">Requisiti dell'offerta</h3>
+                  <table class="cv-tabella">
+                    <thead><tr><th>Requisito</th><th>Esito</th><th>Prova nel CV</th></tr></thead>
+                    <tbody>
+                      <tr><td>Kafka</td><td><span class="cv-gap">Gap</span></td><td><span class="cv-aggiungi"><span class="mi" aria-hidden="true">add</span> Ce l'ho, aggiungilo</span></td></tr>
+                      <tr><td>Kubernetes</td><td><span class="cv-gap">Gap</span></td><td><span class="cv-aggiungi"><span class="mi" aria-hidden="true">add</span> Ce l'ho, aggiungilo</span></td></tr>
+                    </tbody>
+                  </table>
+                  <span class="cv-soddisfatti"><span class="mi" aria-hidden="true">check_circle</span> 4 requisiti soddisfatti</span>
+                </div>
+                <div id="cv-modelli">
+                  <h3 class="cv-sotto">Modello</h3>
+                  <div class="cv-griglia-modelli">
+                    <div class="cv-modello scelto"><strong>Semplice</strong><span>Una colonna, sobrio: il più sicuro per i portali delle aziende.</span></div>
+                    <div class="cv-modello"><strong>Europeo</strong><span>Struttura del formato europeo, tabella delle lingue con livelli A1-C2.</span></div>
+                    <div class="cv-modello"><strong>Doppia colonna</strong><span>Esperienza a sinistra, competenze a tasselli a destra.</span></div>
+                    <div class="cv-modello"><strong>Barra laterale</strong><span>Colonna piena a destra con foto, contatti e competenze.</span></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -553,7 +637,7 @@
   </div>
 </div>
 
-<script src="tour.js?v=3"></script>
-<script src="natale.js" defer></script>
+<script src="tour.js?v=8"></script>
+<script src="natale.js?v=8" defer></script>
 </body>
 </html>
