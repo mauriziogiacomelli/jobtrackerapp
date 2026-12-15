@@ -1,0 +1,1 @@
+function i(a){if(a.dataPubblicazione)return{tipo:"pubblicata",giorno:a.dataPubblicazione};let t=/aggiornat[oa] il (\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))/i.exec(a.note??"")?.[1];return t?{tipo:"aggiornata",giorno:t}:{tipo:"trovata",giorno:a.segnalataIl}}export{i as a};
