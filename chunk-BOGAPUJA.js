@@ -1,0 +1,1 @@
+var t={giorni:3,prolungamentoGiorni:3,promoGiorni:5,promoPosti:20},e=new Date(2026,11,25,23,59,59);function r(o=new Date){return o.getTime()<=e.getTime()}function n(o=new Date){return o.getTime()<new Date(2026,11,23).getTime()}export{t as a,r as b,n as c};
